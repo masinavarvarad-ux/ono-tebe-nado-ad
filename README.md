@@ -1,1 +1,1 @@
-﻿https://github.com/masinavarvarad-ux/ono-tebe-nado
+﻿https://github.com/masinavarvarad-ux/ono-tebe-nado-ad
