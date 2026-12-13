@@ -1,4 +1,3 @@
-
 *,
 *::before,
 *::after {
@@ -36,6 +35,7 @@ blockquote {
 
 a {
     color: inherit;
+    text-underline-offset: 4px;
 }
 
 img {
@@ -45,9 +45,9 @@ img {
 
 .header {
     min-height: 293px;
-    padding: 0 50px;
+    padding: 92px 50px 96px;
     display: grid;
-    grid-template-columns: 1fr 130px 1fr;
+    grid-template-columns: 1fr min-content 1fr;
     align-items: center;
     column-gap: 30px;
 }
@@ -59,9 +59,9 @@ img {
 .header__links-list {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 32px;
     list-style: circle;
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .header__links-list-item_no-bullit {
@@ -70,7 +70,6 @@ img {
 
 .header__link {
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .header__link_active {
@@ -79,14 +78,12 @@ img {
 
 .header__logo {
     display: block;
-    width: 130px;
-    height: 105px;
+    width: 136px;
 }
 
 .header__logo-image {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: auto;
 }
 
 .address {
@@ -94,27 +91,33 @@ img {
     flex-direction: column;
     align-items: flex-start;
     max-width: 240px;
-    font-size: 14px;
+    font-size: 18px;
     font-style: normal;
-    line-height: 1.25;
+    line-height: 1.35;
 }
 
 .address a {
     text-decoration: underline;
-    text-underline-offset: 2px;
 }
 
 .header__address {
     justify-self: end;
+    width: 240px;
+}
+
+.header__address p {
+    max-width: 215px;
 }
 
 .cover {
     position: relative;
+    isolation: isolate;
     min-height: 757px;
     padding: 165px 50px 50px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 106px;
     color: #fff;
     background-image: url("../images/cover.jpg");
     background-position: center;
@@ -123,18 +126,20 @@ img {
 
 .overlay {
     position: absolute;
+    z-index: -1;
     inset: 0;
-    z-index: 1;
     background-color: rgba(0, 0, 0, 0.6);
 }
 
 .cover__title {
     position: relative;
     z-index: 2;
+    display: grid;
+    gap: 20px;
     font-size: 100px;
     font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: 30px;
+    line-height: 1.15;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
 }
 
@@ -154,40 +159,38 @@ img {
     text-align: right;
 }
 
-.letter-spacing-extended {
-    letter-spacing: 30px;
-}
-
 .no-letter-spacing {
-    letter-spacing: 0;
+    letter-spacing: normal;
 }
 
 .cover__description {
     position: relative;
     z-index: 2;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    align-items: center;
+    gap: 24px;
+    font-size: 22px;
+    line-height: 1.2;
+    text-transform: uppercase;
 }
 
 .cover__description-text {
-    font-size: 22px;
-    line-height: 1.3;
-    word-spacing: 18px;
-    text-transform: uppercase;
+    word-spacing: 18.5px;
 }
 
 .bet-button {
+    display: inline-block;
     flex-shrink: 0;
-    padding: 12px 30px;
-    border: 1px solid #fff;
-    background-color: transparent;
-    color: #fff;
-    font-family: Raleway, sans-serif;
-    font-size: 18px;
+    border: 1px solid currentColor;
+    padding: 11px 31.5px;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.23;
     text-decoration: none;
-    text-transform: uppercase;
+    text-transform: inherit;
+    background-color: transparent;
     cursor: pointer;
 }
 
@@ -196,32 +199,34 @@ img {
     color: #000;
 }
 
-.content-section {
-    margin: 0 50px;
+.lots,
+.about {
+    margin-inline: 24px;
 }
 
 .lots {
-    padding-top: 180px;
+    margin-top: 180px;
 }
 
 .lots__heading {
-    margin: 0 0 27px 25px;
+    margin: 0 0 27px 40px;
     font-size: 40px;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.175;
     text-transform: uppercase;
 }
 
 .lots__card-list {
     display: flex;
+    flex-wrap: wrap;
     align-items: stretch;
     gap: 25px;
     list-style: none;
 }
 
 .lots__card-list-item {
-    width: calc((100% - 50px) / 3);
-    min-height: 600px;
+    width: 334px;
+    min-height: 596px;
 }
 
 .card-link {
@@ -233,12 +238,14 @@ img {
 
 .card {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 24px;
     height: 100%;
-    min-height: 600px;
-    padding: 40px;
+    min-height: 596px;
+    padding: 48px 40px;
     color: #fff;
     background-position: center;
     background-size: cover;
@@ -270,16 +277,16 @@ img {
 .card__text {
     position: relative;
     z-index: 2;
-    margin-top: 25px;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 400;
     line-height: 1.2;
 }
 
 .lots__look-more-link {
     display: inline-block;
-    margin: 35px 0 0 25px;
-    font-size: 18px;
+    margin: 30px 0 0 40px;
+    font-size: 20px;
+    line-height: 1.2;
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -287,20 +294,15 @@ img {
 .about {
     display: grid;
     grid-template-columns: 334px 1fr;
-    column-gap: 25px;
-    padding-top: 180px;
-    padding-bottom: 180px;
-}
-
-.about__column_logo {
-    display: flex;
-    justify-content: center;
+    gap: 25px;
+    margin-top: 154px;
 }
 
 .about__logo {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    justify-self: center;
     width: 240px;
     height: 240px;
     border-radius: 50%;
@@ -314,22 +316,22 @@ img {
 }
 
 .about__column_text {
-    padding-top: 110px;
+    padding-top: 0;
 }
 
 .about__title {
-    margin-bottom: 100px;
+    margin: 100px 0;
     font-size: 40px;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.175;
     text-transform: uppercase;
 }
 
 .about__text {
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    font-size: 18px;
+    gap: 24px;
+    font-size: 20px;
     line-height: 1.2;
 }
 
@@ -337,7 +339,7 @@ img {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: start;
-    padding: 0 50px 50px;
+    padding: 180px 50px 84px;
 }
 
 .footer__address {
@@ -369,7 +371,7 @@ img {
 .footer__social-list {
     display: flex;
     justify-content: flex-end;
-    gap: 15px;
+    gap: 48px;
     list-style: none;
 }
 
@@ -380,8 +382,8 @@ img {
 
 .footer__social-link {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 48px;
+    height: 48px;
 }
 
 .footer__social-icon {
@@ -405,33 +407,26 @@ img {
     .header__links-list {
         flex-wrap: wrap;
         gap: 15px;
+        font-size: 14px;
     }
 
     .header__logo {
         width: 90px;
-        height: 75px;
     }
 
-    .header__address {
-        font-size: 12px;
+    .address {
+        font-size: 14px;
     }
 
     .cover {
         min-height: 600px;
         padding: 100px 20px 30px;
+        gap: 60px;
     }
 
     .cover__title {
         font-size: 12vw;
-        letter-spacing: 8px;
-    }
-
-    .letter-spacing-extended {
-        letter-spacing: 8px;
-    }
-
-    .no-letter-spacing {
-        letter-spacing: 0;
+        letter-spacing: 0.15em;
     }
 
     .cover__description {
@@ -448,12 +443,13 @@ img {
         font-size: 14px;
     }
 
-    .content-section {
-        margin: 0 20px;
+    .lots,
+    .about {
+        margin-inline: 20px;
     }
 
     .lots {
-        padding-top: 90px;
+        margin-top: 90px;
     }
 
     .lots__heading {
@@ -482,11 +478,14 @@ img {
         font-size: 15px;
     }
 
+    .lots__look-more-link {
+        margin-left: 0;
+    }
+
     .about {
         grid-template-columns: 1fr;
         gap: 40px;
-        padding-top: 100px;
-        padding-bottom: 100px;
+        margin-top: 100px;
     }
 
     .about__logo {
@@ -499,14 +498,14 @@ img {
     }
 
     .about__title {
-        margin-bottom: 40px;
+        margin: 0 0 40px;
         font-size: 30px;
     }
 
     .footer {
         grid-template-columns: 1fr 1fr;
         gap: 30px;
-        padding: 0 20px 30px;
+        padding: 100px 20px 30px;
     }
 
     .footer__menu {
@@ -538,7 +537,6 @@ img {
 
     .footer__menu {
         justify-self: start;
-        align-items: flex-start;
     }
 
     .footer__menu-list {
